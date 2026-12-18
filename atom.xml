@@ -10,14 +10,14 @@
   <rights>All rights reserved 2026, Neko</rights>
   <subtitle>日日新，又日新</subtitle>
   <title>Neko's Blog</title>
-  <updated>2026-12-18T04:28:52.817Z</updated>
+  <updated>2026-12-18T05:58:10.438Z</updated>
   <entry>
     <author>
       <name>Neko</name>
     </author>
     <category term="windows清理" scheme="https://tsubasa-syaoran.github.io/tags/windows%E6%B8%85%E7%90%86/"/>
     <content>
-      <![CDATA[<p>C 盘又红了？这次我没用一键清理软件，而是让 AI 按指令清理 Roaming 缓存——只删缓存子文件夹，登录、设置、数据全保留。实测释放约 1.93GB（雷电模拟器日志占 1.2GB）。</p><h2 id="指令（复制给你的-AI）"><a href="#指令（复制给你的-AI）" class="headerlink" title="指令（复制给你的 AI）"></a>指令（复制给你的 AI）</h2><figure class="highlight txt"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line">帮我清理 C 盘 Roaming 缓存，安全第一：</span><br><span class="line">目标（只删缓存子文件夹，保留登录/设置/数据）：</span><br><span class="line">1. Notion：删除 AppData\Roaming\Notion 下的 Cache、Code Cache、GPUCache</span><br><span class="line">2. VSCode：删除 AppData\Roaming\Code 下的 Cache、CachedData、CachedExtensionVSIXs</span><br><span class="line">3. 雷电模拟器 leidian9：在用，不要删整个目录；只清其中的日志和临时文件，拿不准的子目录列出来问我</span><br><span class="line"></span><br><span class="line">安全校验（必须执行）：</span><br><span class="line">- 先确认 USERPROFILE、LOCALAPPDATA、APPDATA 非空且为绝对路径，否则立即中止</span><br><span class="line">- 每条待删路径打印完整路径，确认位于 C:\Users\Administrator\AppData\Roaming 内且是上面列明的缓存子文件夹，不对就跳过</span><br><span class="line">- 删除前先关闭 Notion 和 VSCode；被进程占用的文件跳过，不要强制结束进程</span><br><span class="line">- 禁止：删整个 Notion/Code/leidian9 目录、改注册表、用一键清理软件、动 Windows/Program Files/System Volume Information</span><br><span class="line">- 先列出将删的路径和大小等我确认，再执行</span><br><span class="line"></span><br><span class="line">删完报告：实际释放多少 GB、删了哪些、跳过了哪些及原因。</span><br></pre></td></tr></table></figure><h2 id="为什么这样写"><a href="#为什么这样写" class="headerlink" title="为什么这样写"></a>为什么这样写</h2><ul><li><strong>先确认再删</strong>：AI 先列路径和大小，你点头才执行，避免误删</li><li><strong>校验环境变量</strong>：USERPROFILE 等为空时路径会变成 <code>\.hermes</code> 这类危险路径，必须中止</li><li><strong>只删缓存子目录</strong>：Notion&#x2F;VSCode 的 Cache 类文件夹删了会自动重建，登录态在其他目录不受影响</li><li><strong>被占用就跳过</strong>：不强杀进程，雷电日志边写边删也能安全处理</li></ul>]]>
+      <![CDATA[<p>C 盘又红了？这次我没用一键清理软件，而是让 AI 按指令清理 Roaming 缓存——只删缓存子文件夹，登录、设置、数据全保留。实测释放约 1.93GB（雷电模拟器日志占 1.2GB）。</p><h2 id="指令（复制给你的-AI）"><a href="#指令（复制给你的-AI）" class="headerlink" title="指令（复制给你的 AI）"></a>指令（复制给你的 AI）</h2><figure class="highlight txt"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">帮我清理 C 盘，要求安全第一：</span><br><span class="line"></span><br><span class="line">1. 先只读扫描，列出可清理项及大小，分类：①可直接删的缓存/残留 ②需我确认的 ③不要动的系统/程序文件。等我确认后再删。</span><br><span class="line">2. 只删明确的缓存和残留：C:\AMD、DrvPath、AppData\Local 下的 *-updater 文件夹、npm-cache、pip 缓存、Temp、.cache。开发缓存优先用官方命令（uv cache clean、npm cache clean --force、pip cache purge）。</span><br><span class="line">3. 不手动删 AppData 里的 Google、Programs、Microsoft 等程序数据；Chrome/微信等在应用内清缓存。</span><br><span class="line">4. 删除前校验：环境变量（USERPROFILE、LOCALAPPDATA）为空或非绝对路径立即中止；每条待删路径打印完整路径并确认在 C:\Users\Administrator 或 C:\AMD 等预期目录内，不对就跳过。</span><br><span class="line">5. 禁止：改注册表、用一键清理类软件、删 Windows/Program Files/System Volume Information 里的文件、清空回收站以外的系统目录。</span><br><span class="line">6. 删完报告：实际释放了多少 GB、删了哪些、跳过了哪些及原因。</span><br></pre></td></tr></table></figure><h2 id="为什么这样写"><a href="#为什么这样写" class="headerlink" title="为什么这样写"></a>为什么这样写</h2><ul><li><strong>先确认再删</strong>：AI 先列路径和大小，你点头才执行，避免误删</li><li><strong>校验环境变量</strong>：USERPROFILE 等为空时路径会变成 <code>\.hermes</code> 这类危险路径，必须中止</li><li><strong>只删缓存子目录</strong>：Notion&#x2F;VSCode 的 Cache 类文件夹删了会自动重建，登录态在其他目录不受影响</li><li><strong>被占用就跳过</strong>：不强杀进程，雷电日志边写边删也能安全处理</li></ul>]]>
     </content>
     <id>https://tsubasa-syaoran.github.io/2026/12/18/C%E7%9B%98%E6%B8%85%E7%90%86ai%E6%8C%87%E4%BB%A4/</id>
     <link href="https://tsubasa-syaoran.github.io/2026/12/18/C%E7%9B%98%E6%B8%85%E7%90%86ai%E6%8C%87%E4%BB%A4/"/>
@@ -27,7 +27,7 @@
 <h2 id="指令（复制给你的-AI）"><a href="#指令（复制给]]>
     </summary>
     <title>让 AI 安全清理 C 盘：一条可复制的指令</title>
-    <updated>2026-12-18T04:28:52.817Z</updated>
+    <updated>2026-12-18T05:58:10.438Z</updated>
   </entry>
   <entry>
     <author>
